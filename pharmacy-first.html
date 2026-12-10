@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NHS Pharmacy First Easterhouse Glasgow | PeakHealth Pharmacy</title>
-    <meta name="description" content="Free NHS Scotland Pharmacy First at PeakHealth Pharmacy, Lochend Road, Easterhouse, Glasgow. Minor ailments, urgent care advice and Pharmacy First Plus with our prescribing pharmacist — without a GP appointment where appropriate.">
+    <meta name="description" content="Free NHS Pharmacy First and Pharmacy First Plus in Easterhouse, Glasgow. Walk in for advice, or book with a prescribing pharmacist. No GP referral needed.">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +24,12 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://peakhealthpharmacy.co.uk/pharmacy-first">
     <meta property="og:title" content="NHS Pharmacy First Easterhouse Glasgow | PeakHealth Pharmacy">
-    <meta property="og:description" content="Free NHS Scotland Pharmacy First at PeakHealth Pharmacy, Lochend Road, Easterhouse, Glasgow. Minor ailments, urgent care advice and Pharmacy First Plus with our prescribing pharmacist.">
+    <meta property="og:description" content="Free NHS Pharmacy First and Pharmacy First Plus in Easterhouse, Glasgow. Walk in for advice, or book with a prescribing pharmacist. No GP referral needed.">
     <meta property="og:image" content="https://peakhealthpharmacy.co.uk/images/PH%20Logo%20Stacked.jpg">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://peakhealthpharmacy.co.uk/pharmacy-first">
     <meta property="twitter:title" content="NHS Pharmacy First Easterhouse Glasgow | PeakHealth Pharmacy">
-    <meta property="twitter:description" content="Free NHS Scotland Pharmacy First at PeakHealth Pharmacy, Lochend Road, Easterhouse, Glasgow. Minor ailments and Pharmacy First Plus with our prescribing pharmacist.">
+    <meta property="twitter:description" content="Free NHS Pharmacy First and Pharmacy First Plus in Easterhouse, Glasgow. Walk in for advice, or book with a prescribing pharmacist. No GP referral needed.">
     <meta property="twitter:image" content="https://peakhealthpharmacy.co.uk/images/PH%20Logo%20Stacked.jpg">
     <link rel="canonical" href="https://peakhealthpharmacy.co.uk/pharmacy-first">
     <script type="application/ld+json">
@@ -65,6 +65,9 @@
             font-weight: 700;
             color: var(--color-primary-dark, #388E3C);
             text-align: left;
+        }
+        .wm-onpage__title:after {
+            content: none;
         }
         .wm-onpage__list {
             display: flex;
@@ -107,27 +110,252 @@
             border-color: var(--color-primary-dark, #388E3C);
             color: #fff;
         }
+        #comparison,
         #conditions,
         #how-it-works,
         #plus,
         #prescribers,
+        #urgent-help,
         #faqs-pf,
         #book-now-pf {
             scroll-margin-top: 5.75rem;
         }
+
+        /* Visual polish: Comparison cards */
+        .pf-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        .pf-compare__card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--border-radius, 8px);
+            padding: 1.5rem 1.6rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #005eb8;
+        }
+        .pf-compare__card--plus {
+            border: 1px solid rgba(0, 91, 165, 0.22);
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fc 100%);
+            box-shadow: 0 10px 22px rgba(0, 91, 165, 0.1);
+            border-top: 4px solid #005eb8;
+        }
+        .pf-compare__card h3 {
+            margin-bottom: 1rem;
+            color: #005eb8;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pf-compare__card h3 i {
+            font-size: 1.1rem;
+        }
+        .pf-compare__card ul { margin: 0; padding: 0; list-style: none; }
+        .pf-compare__card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+        .pf-compare__card li:last-child { margin-bottom: 0; }
+        .pf-compare__card li i {
+            margin-top: 0.2rem;
+            color: var(--color-primary, #4CAF50);
+            min-width: 16px;
+        }
+        .pf-compare__card:not(.pf-compare__card--plus) li i {
+            font-size: 0.5rem;
+            margin-top: 0.45rem;
+            color: #005eb8;
+        }
+
+        /* Visual polish: Pathways side-by-side */
+        .pf-pathways {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .pf-pathway {
+            background: #fff;
+            border-radius: var(--border-radius, 8px);
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid var(--color-primary, #4CAF50);
+        }
+        .pf-pathway--plus {
+            border-top-color: #005eb8;
+            background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+        }
+        .pf-pathway h3 {
+            color: var(--color-primary-dark, #388E3C);
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pf-pathway--plus h3 {
+            color: #005eb8;
+        }
+        .pf-pathway h3 i {
+            font-size: 1rem;
+        }
+        .pf-pathway__subheading {
+            font-size: 0.88rem;
+            color: var(--color-text-light, #757575);
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+        }
+        .pf-pathway .process-steps {
+            margin-top: 0;
+        }
+        .pf-pathway .process-step {
+            margin-bottom: 1.5rem;
+        }
+        .pf-pathway .process-step:last-child {
+            margin-bottom: 0;
+        }
+        .pf-pathway .process-step__number {
+            width: 32px;
+            height: 32px;
+            font-size: 0.95rem;
+            background-color: var(--color-primary, #4CAF50);
+        }
+        .pf-pathway--plus .process-step__number {
+            background-color: #005eb8;
+        }
+        .pf-pathway .process-step__content h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.25rem;
+        }
+        .pf-pathway .process-step__content p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* Visual polish: Condition cards accent */
+        .pf-conditions .condition-card {
+            background: linear-gradient(135deg, #fff 0%, #f8fcf8 100%);
+            border: 1px solid rgba(56, 142, 60, 0.12);
+            border-left: 4px solid var(--color-primary, #4CAF50);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .pf-conditions .condition-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(56, 142, 60, 0.12);
+        }
+        .pf-conditions .condition-card__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--color-primary-dark, #388E3C);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        .pf-conditions .condition-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .pf-conditions .condition-card ul {
+            margin: 0.5rem 0 0;
+            padding-left: 1rem;
+            list-style: disc;
+        }
+        .pf-conditions .condition-card li {
+            margin-bottom: 0.3rem;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+        .pf-conditions .condition-card .pf-optometrist-note {
+            margin-top: 0.75rem;
+            font-size: 0.82rem;
+            color: var(--color-text-light, #757575);
+            font-style: italic;
+        }
+
+        /* Visual polish: Section alternating tints */
+        .pf-section--tinted {
+            background: linear-gradient(180deg, #f8fcf8 0%, #fff 100%);
+        }
+        .pf-section--blue-tint {
+            background: linear-gradient(180deg, #f5f9fd 0%, #fff 100%);
+        }
+
+        /* Visual polish: Glance strip icons */
+        .pf-glance .wm-glance__icon {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #005eb8;
+        }
+        .pf-glance .wm-glance__text {
+            color: #005eb8;
+        }
+
+        /* Visual polish: Plus section accent */
+        .pf-plus-section {
+            background: linear-gradient(180deg, #f5f9fd 0%, #fff 100%);
+            border-top: 1px solid rgba(0, 91, 165, 0.1);
+        }
+        .pf-plus-section .section-title {
+            color: #005eb8;
+        }
+        .pf-plus-section .section-title:after {
+            background-color: #005eb8;
+        }
+
+        /* Standard booking line styling */
+        .pf-booking-line {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            background: #f3faf4;
+            border-radius: var(--border-radius, 8px);
+            border-left: 3px solid var(--color-primary, #4CAF50);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+        .pf-booking-line a {
+            font-weight: 600;
+        }
+
         @media (max-width: 768px) {
             .wm-onpage { padding: 1rem 0 1.15rem; }
             .wm-onpage__list a {
                 min-height: 44px;
                 padding: 0.55rem 0.95rem;
             }
+            #comparison,
             #conditions,
             #how-it-works,
             #plus,
             #prescribers,
+            #urgent-help,
             #faqs-pf,
             #book-now-pf {
                 scroll-margin-top: 4.75rem;
+            }
+            .pf-compare {
+                grid-template-columns: 1fr;
+            }
+            .pf-compare__card {
+                padding: 1.25rem 1.2rem;
+            }
+            .pf-pathways {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .pf-pathway {
+                padding: 1.25rem;
             }
         }
     </style>
@@ -203,7 +431,31 @@
             </div>
         </section>
 
-        <!-- Pharmacy First Overview -->
+        <!-- At-a-glance strip (Step 1) -->
+        <section class="wm-glance pf-glance" aria-label="Pharmacy First at a glance">
+            <div class="container">
+                <ul class="wm-glance__list">
+                    <li class="wm-glance__item">
+                        <span class="wm-glance__icon" aria-hidden="true"><i class="fas fa-pound-sign"></i></span>
+                        <span class="wm-glance__text">Free NHS service</span>
+                    </li>
+                    <li class="wm-glance__item">
+                        <span class="wm-glance__icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></span>
+                        <span class="wm-glance__text">No GP referral needed</span>
+                    </li>
+                    <li class="wm-glance__item">
+                        <span class="wm-glance__icon" aria-hidden="true"><i class="fas fa-door-open"></i></span>
+                        <span class="wm-glance__text">Private room available on request</span>
+                    </li>
+                    <li class="wm-glance__item">
+                        <span class="wm-glance__icon" aria-hidden="true"><i class="fas fa-share-from-square"></i></span>
+                        <span class="wm-glance__text">We refer you onwards if needed</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Pharmacy First Overview (Step 2) -->
         <section class="pharmacy-first" style="padding-top: 30px;">
             <div class="container">
                 <div class="row">
@@ -211,7 +463,7 @@
                         <div class="intro-block">
                             <h2 style="border-bottom: 2px solid var(--color-primary); display: inline-block; padding-bottom: 5px;">What is Pharmacy First?</h2>
                             <p>Pharmacy First is a free NHS Scotland service that provides consultations with pharmacists for common conditions without requiring a GP appointment. This service is designed to make healthcare more accessible and reduce pressure on GP practices and emergency departments.</p>
-                            <p>At <strong>PeakHealth Pharmacy</strong> on <strong>Lochend Road, Easterhouse, Glasgow (G34 0JZ)</strong>, our trained pharmacists can provide advice, treatment, and if necessary, prescribe medication for a range of minor health concerns. We serve Easterhouse, Baillieston, Garthamlock and the wider <strong>East End of Glasgow</strong>. All consultations take place in a private consultation room to ensure your privacy.</p>
+                            <p>At <strong>PeakHealth Pharmacy</strong> on <strong>Lochend Road, Easterhouse, Glasgow (G34 0JZ)</strong>, our pharmacy team can give advice and, where appropriate, treatment for a range of minor illnesses and common clinical conditions, or refer you to another healthcare professional if needed. Our independent prescribing pharmacists also provide Pharmacy First Plus (see below). We serve Easterhouse, Baillieston, Garthamlock and the wider <strong>East End of Glasgow</strong>. If you would prefer to speak to our pharmacist in private, simply ask to use our private consultation room.</p>
                         </div>
                     </div>
                     <div class="column">
@@ -221,27 +473,64 @@
                             </div>
                             <div class="info-card__content">
                                 <h3>Who can use Pharmacy First?</h3>
-                                <p>Pharmacy First is available to everyone who lives in Scotland and is registered with a Scottish GP practice.</p>
+                                <p>You can use NHS Pharmacy First Scotland if you are registered with a GP practice in Scotland or you live in Scotland.</p>
                                 <p>No appointment is necessary for most Pharmacy First services, but we recommend calling ahead to check availability of our pharmacists.</p>
+                                <p>Pharmacy First is not an emergency service. <a href="#urgent-help">Find out when to get urgent help instead</a>.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <p style="margin-top: 1.5rem;">See all our NHS and private <a href="services">services</a>.</p>
+
+                <!-- On this page nav (Step 3) -->
                 <nav class="wm-onpage" aria-label="On this page">
                     <h2 class="wm-onpage__title">On this page</h2>
                     <ul class="wm-onpage__list">
-                        <li><a href="#conditions">Conditions We Treat</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
-                        <li><a href="#plus">Pharmacy First Plus</a></li>
-                        <li><a href="#prescribers">Meet Our Prescribers</a></li>
+                        <li><a href="#comparison">Pharmacy First or Plus</a></li>
+                        <li><a href="#conditions">Conditions</a></li>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#urgent-help">Urgent help</a></li>
                         <li><a href="#faqs-pf">FAQs</a></li>
                         <li><a class="wm-onpage__book" href="https://widget.digipharma.co.uk/book/peakhealth-pharmacy">Book Now</a></li>
                     </ul>
                 </nav>
 
-                <div class="conditions-block" id="conditions">
-                    <h2>Common Conditions We Treat</h2>
+                <!-- Comparison section (Step 4) -->
+                <section class="wm-section pf-section--blue-tint" id="comparison">
+                    <h2 class="wm-section__title">Pharmacy First or Pharmacy First Plus: what's the difference?</h2>
+                    <p class="wm-section__intro">Both are free NHS services you can use without seeing your GP first. Pharmacy First is for common minor illnesses. Pharmacy First Plus is a consultation with one of our independent prescribing pharmacists for suitable conditions that need more than standard Pharmacy First.</p>
+                    
+                    <div class="pf-compare">
+                        <article class="pf-compare__card">
+                            <h3><i class="fas fa-clinic-medical" aria-hidden="true"></i> Pharmacy First</h3>
+                            <ul>
+                                <li><i class="fas fa-circle" aria-hidden="true"></i> Free NHS Scotland service</li>
+                                <li><i class="fas fa-circle" aria-hidden="true"></i> Walk in, usually with no appointment, or book online</li>
+                                <li><i class="fas fa-circle" aria-hidden="true"></i> Advice and, where appropriate, treatment for minor illnesses and common clinical conditions</li>
+                                <li><i class="fas fa-circle" aria-hidden="true"></i> Referral to your GP or another service if needed</li>
+                            </ul>
+                        </article>
+                        <article class="pf-compare__card pf-compare__card--plus">
+                            <h3><i class="fas fa-user-md" aria-hidden="true"></i> Pharmacy First Plus</h3>
+                            <ul>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Free NHS service with a prescribing pharmacist</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Consultation with Kez or Harvie, our independent prescribing pharmacists</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> For a wider range of common problems than standard Pharmacy First</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> No GP referral needed</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Usually Monday to Friday, 10am–5pm, subject to pharmacist availability and clinical suitability</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> By appointment only. Book online or call us</li>
+                            </ul>
+                        </article>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 1.5rem;">Not sure which is right for you? Call us on <a href="tel:01417732003">0141 773 2003</a> and we'll point you in the right direction.</p>
+                </section>
+
+                <!-- Conditions (Step 5) -->
+                <div class="conditions-block pf-conditions" id="conditions">
+                    <h2>What can Pharmacy First help with?</h2>
+                    <p>Our pharmacy team can help with a range of common minor illnesses. If we cannot help, we will tell you clearly and advise the right next step.</p>
                     <div class="conditions-grid">
                         <div class="condition-card">
                             <div class="condition-card__icon">
@@ -250,22 +539,22 @@
                             <h3>Respiratory</h3>
                             <ul>
                                 <li>Sore throats</li>
-                                <li>Coughs and colds</li>
+                                <li>Coughs, colds and blocked noses</li>
                                 <li>Sinusitis</li>
-                                <li>Hay fever</li>
+                                <li>Hay fever and allergies</li>
                             </ul>
                         </div>
                         <div class="condition-card">
                             <div class="condition-card__icon">
                                 <i class="fas fa-eye"></i>
                             </div>
-                            <h3>Eye Conditions</h3>
+                            <h3>Minor Eye Conditions</h3>
                             <ul>
-                                <li>Eye infections</li>
+                                <li>Eye infections (for example conjunctivitis)</li>
+                                <li>Itchy or allergic eyes</li>
                                 <li>Dry eyes</li>
-                                <li>Allergic conjunctivitis</li>
-                                <li>Styes</li>
                             </ul>
+                            <p class="pf-optometrist-note">For more serious eye conditions, we may advise you to see an optometrist.</p>
                         </div>
                         <div class="condition-card">
                             <div class="condition-card__icon">
@@ -276,8 +565,10 @@
                                 <li>Eczema</li>
                                 <li>Impetigo</li>
                                 <li>Acne</li>
-                                <li>Athletes foot</li>
+                                <li>Athlete's foot</li>
                                 <li>Warts and verrucas</li>
+                                <li>Shingles</li>
+                                <li>Insect bites and some skin infections</li>
                             </ul>
                         </div>
                         <div class="condition-card">
@@ -286,21 +577,22 @@
                             </div>
                             <h3>Digestive Issues</h3>
                             <ul>
-                                <li>Heartburn</li>
-                                <li>Indigestion</li>
+                                <li>Heartburn and indigestion</li>
                                 <li>Constipation</li>
                                 <li>Diarrhoea</li>
+                                <li>Piles</li>
+                                <li>Threadworms</li>
                             </ul>
                         </div>
                         <div class="condition-card">
                             <div class="condition-card__icon">
                                 <i class="fas fa-head-side-virus"></i>
                             </div>
-                            <h3>Pain Management</h3>
+                            <h3>Pain</h3>
                             <ul>
                                 <li>Headaches</li>
                                 <li>Earache</li>
-                                <li>Toothache</li>
+                                <li>Backache</li>
                                 <li>Period pain</li>
                             </ul>
                         </div>
@@ -308,48 +600,97 @@
                             <div class="condition-card__icon">
                                 <i class="fas fa-bacteria"></i>
                             </div>
-                            <h3>Infections</h3>
+                            <h3>Other Common Problems</h3>
                             <ul>
-                                <li>Urinary tract infections</li>
-                                <li>Thrush</li>
+                                <li>Cystitis and UTIs in women</li>
+                                <li>Thrush (mouth or vaginal)</li>
                                 <li>Cold sores</li>
                                 <li>Mouth ulcers</li>
+                                <li>Head lice</li>
                             </ul>
                         </div>
                     </div>
+                    <p style="margin-top: 1.5rem;">This is a list of common examples. If you're not sure whether we can help, call us on <a href="tel:01417732003">0141 773 2003</a>.</p>
+                    <p>Some conditions may be suitable for Pharmacy First Plus with one of our independent prescribing pharmacists.</p>
+                    <p>Find out more about NHS Pharmacy First Scotland on <a href="https://www.nhsinform.scot/care-support-and-rights/nhs-services/pharmacy/nhs-pharmacy-first-scotland/" target="_blank" rel="noopener noreferrer">NHS inform</a>.</p>
                 </div>
 
-                <div class="process-block" id="how-it-works">
+                <!-- How It Works (Step 6) -->
+                <div class="process-block pf-section--tinted" id="how-it-works">
                     <h2>How does Pharmacy First work?</h2>
-                    <div class="process-steps">
-                        <div class="process-step">
-                            <div class="process-step__number">1</div>
-                            <div class="process-step__content">
-                                <h3>Visit the pharmacy</h3>
-                                <p>Come to PeakHealth Pharmacy during our opening hours. No appointment is necessary for most Pharmacy First services.</p>
+                    <div class="pf-pathways">
+                        <div class="pf-pathway">
+                            <h3><i class="fas fa-walking" aria-hidden="true"></i> Pharmacy First</h3>
+                            <p class="pf-pathway__subheading">Walk in or book online</p>
+                            <div class="process-steps">
+                                <div class="process-step">
+                                    <div class="process-step__number">1</div>
+                                    <div class="process-step__content">
+                                        <h3>Come to the pharmacy or book online</h3>
+                                        <p>Visit PeakHealth Pharmacy during opening hours. No appointment is needed for most Pharmacy First visits, or you can book online.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="process-step__number">2</div>
+                                    <div class="process-step__content">
+                                        <h3>Speak to our team</h3>
+                                        <p>Tell our pharmacist or a member of the pharmacy team about your symptoms. If you would prefer to speak to our pharmacist in private, simply ask to use our private consultation room.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="process-step__number">3</div>
+                                    <div class="process-step__content">
+                                        <h3>Get advice or treatment</h3>
+                                        <p>We will give advice and, where appropriate, treatment. If we cannot help, we will refer you to your GP or another service.</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="process-step">
-                            <div class="process-step__number">2</div>
-                            <div class="process-step__content">
-                                <h3>Speak to our pharmacist</h3>
-                                <p>Tell our pharmacist about your symptoms. You'll be invited to a private consultation room to discuss your health concern in detail.</p>
+                        <div class="pf-pathway pf-pathway--plus">
+                            <h3><i class="fas fa-user-md" aria-hidden="true"></i> Pharmacy First Plus</h3>
+                            <p class="pf-pathway__subheading">Book with a prescribing pharmacist</p>
+                            <div class="process-steps">
+                                <div class="process-step">
+                                    <div class="process-step__number">1</div>
+                                    <div class="process-step__content">
+                                        <h3>Book your appointment</h3>
+                                        <p>Book online or call us on 0141 773 2003. No GP referral is needed. Pharmacy First Plus is by appointment only.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="process-step__number">2</div>
+                                    <div class="process-step__content">
+                                        <h3>See Kez or Harvie</h3>
+                                        <p>Attend your appointment with one of our independent prescribing pharmacists. Pharmacy First Plus appointments usually take place in our private consultation room.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="process-step__number">3</div>
+                                    <div class="process-step__content">
+                                        <h3>Clinical assessment</h3>
+                                        <p>Your pharmacist will assess your symptoms and review your medical history and current medicines.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="process-step__number">4</div>
+                                    <div class="process-step__content">
+                                        <h3>Advice, prescription or referral</h3>
+                                        <p>They will give advice and prescribe a treatment where appropriate. If your concern needs your GP or another service, we will tell you and help with the next step.</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="process-step">
-                            <div class="process-step__number">3</div>
-                            <div class="process-step__content">
-                                <h3>Get advice and treatment</h3>
-                                <p>Our pharmacist will provide advice and may supply medication if appropriate. If they can't help, they'll refer you to the right healthcare professional.</p>
-                            </div>
-                        </div>
+                    </div>
+
+                    <div class="pf-booking-line">
+                        <p style="margin: 0;">On our booking page, choose your condition under PHARMACY FIRST or PHARMACY FIRST PLUS. Not sure which you need, or can't see your condition? Call us on <a href="tel:01417732003">0141 773 2003</a>.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Pharmacy First Plus -->
-        <section id="plus" class="pharmacy-first-plus">
+        <!-- Pharmacy First Plus (Step 7) -->
+        <section id="plus" class="pharmacy-first-plus pf-plus-section">
             <div class="container">
                 <div class="section-intro">
                     <h2 class="section-title">Pharmacy First Plus</h2>
@@ -360,16 +701,20 @@
                     <div class="column">
                         <div class="intro-block">
                             <h3>What is Pharmacy First Plus?</h3>
-                            <p>Book with one of our prescribing pharmacists for Pharmacy First Plus. Kez and Harvie now provide prescribing pharmacist support Monday to Friday, 10am–5pm, where clinically appropriate.</p>
-                            <p>You can book a Pharmacy First Plus consultation with Kez or Harvie without a GP referral. In that appointment, our prescribing pharmacist will assess your symptoms and, where clinically appropriate, provide advice or a prescription for a range of suitable conditions. If your concern needs your GP or another service, we will tell you and help with the next step.</p>
+                            <p>Pharmacy First Plus is a free NHS service with our prescribing pharmacists, Kez and Harvie. You can book with them Monday to Friday, 10am–5pm, and you do not need a GP referral. They can help with a wider range of common problems than standard Pharmacy First, including chest, ear, nose and throat problems, skin conditions and allergies.</p>
+                            <p>In your appointment, Kez or Harvie will assess your symptoms, give advice and prescribe a treatment where appropriate. If your concern needs your GP or another service, we will tell you and help with the next step.</p>
                             <p>Prescribing pharmacist availability is usually Monday to Friday, 10am–5pm, subject to pharmacist availability and clinical suitability.</p>
                             
                             <div class="availability">
-<p>To book a Pharmacy First Plus consultation with one of our prescribing pharmacists, please <a href="tel:01417732003">call us on 0141 773 2003</a> or use the booking button below.</p>
-<p><em>Appointment Only</em></p>
-</div>
+                                <p>To book a Pharmacy First Plus consultation with one of our prescribing pharmacists, please <a href="tel:01417732003">call us on 0141 773 2003</a> or use the booking button below.</p>
+                                <p><strong>By appointment only. Book online or call us.</strong></p>
+                            </div>
                             
-                            <a href="https://widget.digipharma.co.uk/book/peakhealth-pharmacy" class="btn btn--primary" style="margin-bottom: 2rem;">Book a Pharmacy First Plus Consultation</a>
+                            <a href="https://widget.digipharma.co.uk/book/peakhealth-pharmacy" class="btn btn--primary" style="margin-bottom: 1rem;">Book a Pharmacy First Plus Consultation</a>
+                            
+                            <div class="pf-booking-line">
+                                <p style="margin: 0;">On our booking page, choose your condition under PHARMACY FIRST or PHARMACY FIRST PLUS. Not sure which you need, or can't see your condition? Call us on <a href="tel:01417732003">0141 773 2003</a>.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="column">
@@ -389,21 +734,7 @@
                                 <p>Both Kez and Harvie are qualified independent prescribing pharmacists. Patients can book a Pharmacy First Plus consultation where clinically appropriate.</p>
                                 <p>Prescribing pharmacist availability is usually Monday to Friday, 10am–5pm, subject to pharmacist availability and clinical suitability.</p>
                                 <p>The aim of the service is to help patients access timely NHS support for suitable common clinical conditions, reducing the need to wait for a GP appointment where appropriate.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-block">
-                    <div class="testimonial-static">
-                        <!-- Single testimonial -->
-                        <div class="testimonial-static__card active" id="testimonial-1">
-                            <div class="testimonial-static__content">
-                                <p>"The Pharmacy First Plus service has been a game-changer for me. I was able to get treatment for my chest infection directly from Harvie without having to wait for a GP appointment. The whole process took less than 30 minutes!"</p>
-                            </div>
-                            <div class="testimonial-static__author">
-                                <div class="testimonial-static__name">James D.</div>
-                                <div class="testimonial-static__role">Easterhouse Resident</div>
+                                <p>We believe good healthcare starts with taking the time to listen. Your consultation is a chance to talk through your symptoms with a pharmacist, ask questions and understand your options. If we cannot safely help through Pharmacy First Plus, we will explain the best next step.</p>
                             </div>
                         </div>
                     </div>
@@ -411,7 +742,18 @@
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- Urgent Help (Step 8) -->
+        <section class="wm-section" id="urgent-help">
+            <div class="container">
+                <h2 class="wm-section__title">When to get urgent help instead</h2>
+                <div class="wm-safety-note">
+                    <p><strong>In an emergency, call 999.</strong></p>
+                    <p>If you need urgent advice but it isn't an emergency, call <a href="https://www.nhs24.scot/111/" target="_blank" rel="noopener noreferrer">NHS 24 on 111</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Step 9) -->
         <section class="faq" id="faqs-pf">
             <div class="container">
                 <h2 class="section-title">Frequently Asked Questions</h2>
@@ -422,7 +764,7 @@
                             <span class="faq-toggle"><i class="fas fa-plus"></i></span>
                         </div>
                         <div class="faq-answer">
-                            <p>No, Pharmacy First is a free NHS service. If you're eligible for free prescriptions, any medications provided will also be free.</p>
+                            <p>No. NHS Pharmacy First and Pharmacy First Plus at PeakHealth Pharmacy are both free NHS services. Any treatment or NHS prescription provided through these services is also free, because NHS prescriptions in Scotland are free for everyone. If you ask for a specific product that isn't available through the NHS service, you may need to buy it, and your pharmacist will explain this first.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -431,7 +773,7 @@
                             <span class="faq-toggle"><i class="fas fa-plus"></i></span>
                         </div>
                         <div class="faq-answer">
-                            <p>For standard Pharmacy First services, no appointment is necessary, though you may have to wait if our pharmacist is with another patient. For Pharmacy First Plus, we recommend booking in advance with one of our prescribing pharmacists. Prescribing pharmacist availability is usually Monday to Friday, 10am–5pm, subject to pharmacist availability and clinical suitability.</p>
+                            <p>For standard Pharmacy First services, no appointment is necessary, though you may have to wait if our pharmacist is with another patient. Pharmacy First Plus is by appointment only, so please book in advance with one of our prescribing pharmacists, online or by phone. Prescribing pharmacist availability is usually Monday to Friday, 10am–5pm, subject to pharmacist availability and clinical suitability.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -449,7 +791,7 @@
                             <span class="faq-toggle"><i class="fas fa-plus"></i></span>
                         </div>
                         <div class="faq-answer">
-                            <p>If your condition is beyond the scope of pharmacy care, our pharmacists will advise you to speak to your GP or, if necessary, visit an urgent care centre or emergency department.</p>
+                            <p>If your condition is beyond the scope of pharmacy care, our pharmacists will advise you to speak to your GP or, if necessary, visit an urgent care centre or emergency department. We will tell you clearly what to do next.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -458,30 +800,78 @@
                             <span class="faq-toggle"><i class="fas fa-plus"></i></span>
                         </div>
                         <div class="faq-answer">
-                            <p>Yes, children of all ages can use Pharmacy First services. For children under 16, a parent or guardian should accompany them for the consultation.</p>
+                            <p>Yes, children can use Pharmacy First for many common problems. Some conditions we treat under our Pharmacy First Plus service, such as chest infections, are not treated in children. If your child is under 16, please bring them with an adult. If you're not sure whether we can help, just ask us in the pharmacy or call us on <a href="tel:01417732003">0141 773 2003</a>.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Do I need to see my GP first?</h3>
+                            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No. You do not need a GP referral or appointment first. You can use NHS Pharmacy First Scotland if you are registered with a GP practice in Scotland or you live in Scotland.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What happens at a Pharmacy First Plus consultation?</h3>
+                            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Kez or Harvie will assess your symptoms and look at your medical history and current medicines. Where appropriate, they can give advice or a prescription. If your concern needs your GP or another service, we'll explain and help with the next step.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is the consultation private?</h3>
+                            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>If you would prefer to speak to our pharmacist in private, simply ask to use our private consultation room. Pharmacy First Plus appointments usually take place in our private consultation room. Your consultation is handled confidentially and respectfully in line with our professional and legal responsibilities.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I book?</h3>
+                            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>On our booking page, choose your condition under PHARMACY FIRST or PHARMACY FIRST PLUS. Not sure which you need, or can't see your condition? Call us on <a href="tel:01417732003">0141 773 2003</a>.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="container" style="padding: 0 0 1rem;">
+        <!-- Trust Signal (Step 11) -->
+        <section class="container" style="padding: 2rem 0 0;">
+            <!-- Trust Signal -->
+            <div class="trust-signal">
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                <p>Reviewed and approved by <strong>Harvie Baker-Flanagan</strong>, Superintendent Pharmacist, GPhC 2210852</p>
+            </div>
+        </section>
+
+        <!-- Related Pages (Step 10) -->
+        <section class="container" style="padding: 1rem 0 1rem;">
             <nav class="seo-internal-links" aria-label="Related pages">
                 <h2 class="seo-internal-links__title">Related pages</h2>
                 <ul class="seo-internal-links__list">
                     <li><a href="services">All private and NHS-linked services</a></li>
                     <li><a href="https://widget.digipharma.co.uk/book/peakhealth-pharmacy">Book a consultation</a></li>
                     <li><a href="contact">Contact, directions and opening hours</a></li>
+                    <li><a href="https://www.nhsinform.scot/care-support-and-rights/nhs-services/pharmacy/nhs-pharmacy-first-scotland/" target="_blank" rel="noopener noreferrer">NHS Pharmacy First Scotland on NHS inform</a></li>
+                    <li><a href="smoking-cessation">NHS stop smoking support</a></li>
                 </ul>
             </nav>
         </section>
 
-        <!-- CTA Section -->
+        <!-- CTA Section (Step 12) -->
         <section class="cta" id="book-now-pf">
             <div class="container">
                 <div class="cta__content">
                     <h2 class="cta__title">Ready to Use Pharmacy First?</h2>
-                    <p class="cta__text">Visit us today or book a consultation with our pharmacy team to discuss your health needs.</p>
+                    <p class="cta__text">Walk in for Pharmacy First, or book online to see one of our prescribing pharmacists. You can also call us on <a href="tel:01417732003" style="color: #fff; text-decoration: underline;">0141 773 2003</a>.</p>
                     <div class="cta__actions">
                         <a href="https://widget.digipharma.co.uk/book/peakhealth-pharmacy" class="btn btn--primary btn--large">Book A Consultation</a>
                         <a href="contact#delivery-signup" class="btn btn--secondary btn--large">Prescription Sign Up</a>
@@ -548,4 +938,4 @@
 
     <script src="js/main.js" defer></script>
 </body>
-</html> 
+</html>
