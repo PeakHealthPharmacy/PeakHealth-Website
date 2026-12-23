@@ -1,0 +1,279 @@
+/* =============================================
+   Cookie consent banner (js/consent.js)
+   ============================================= */
+.ph-consent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background: #ffffff;
+    color: var(--color-text);
+    border-top: 4px solid var(--color-primary);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.15);
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.5;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.ph-consent[hidden] {
+    display: none;
+}
+
+.ph-consent__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem 1rem;
+}
+
+.ph-consent__title {
+    display: block;
+    text-align: left;
+    font-size: 1.1rem;
+    margin: 0 0 0.35rem;
+    color: var(--color-primary-dark);
+}
+
+.ph-consent__text {
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem;
+}
+
+.ph-consent__text a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.ph-consent__main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    align-items: center;
+}
+
+.ph-consent__main .ph-consent__title,
+.ph-consent__main .ph-consent__text {
+    grid-column: 1;
+}
+
+.ph-consent__main .ph-consent__buttons {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.ph-consent__main[hidden],
+.ph-consent__panel[hidden] {
+    display: none;
+}
+
+.ph-consent__buttons {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: nowrap;
+}
+
+/* All buttons look the same, so Accept, Reject and Choose are equally prominent */
+.ph-consent__btn {
+    flex: 1 1 0;
+    min-width: 140px;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--color-primary-dark);
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.ph-consent__btn:hover {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.ph-consent__btn:focus-visible,
+.ph-consent__switch input:focus-visible + .ph-consent__slider,
+.ph-cookie-settings:focus-visible {
+    outline: 3px solid var(--color-secondary-dark);
+    outline-offset: 2px;
+}
+
+.ph-consent__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.ph-consent__option-text {
+    font-size: 0.92rem;
+    cursor: default;
+}
+
+label.ph-consent__option-text {
+    cursor: pointer;
+}
+
+.ph-consent__always {
+    flex: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    background: #e8f5e9;
+    border-radius: 50px;
+    padding: 0.25rem 0.75rem;
+}
+
+.ph-consent__switch {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    width: 52px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.ph-consent__switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.ph-consent__slider {
+    position: absolute;
+    inset: 0;
+    background: #bdbdbd;
+    border-radius: 30px;
+    transition: background-color 0.2s ease;
+    pointer-events: none;
+}
+
+.ph-consent__slider::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.ph-consent__switch input:checked + .ph-consent__slider {
+    background: var(--color-primary-dark);
+}
+
+.ph-consent__switch input:checked + .ph-consent__slider::before {
+    transform: translateX(22px);
+}
+
+.ph-consent__panel .ph-consent__buttons {
+    margin-top: 0.75rem;
+    justify-content: flex-end;
+}
+
+.ph-consent__buttons--two .ph-consent__btn {
+    flex: 0 0 auto;
+    min-width: 170px;
+}
+
+.ph-consent__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Keep the floating "Book a Consultation" button above the banner */
+body.ph-consent-open .sticky-cta {
+    bottom: calc(var(--ph-consent-height, 0px) + 1rem);
+}
+
+/* Footer "Cookie settings" link, styled like the other footer legal links */
+.ph-cookie-settings {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.ph-cookie-settings:hover {
+    color: #ffffff;
+}
+
+.footer__legal {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+    .ph-consent__main {
+        display: block;
+    }
+
+    .ph-consent__buttons {
+        margin-top: 0.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .ph-consent {
+        max-height: 80vh;
+    }
+
+    .ph-consent__inner {
+        padding: 0.75rem 0.9rem 0.85rem;
+    }
+
+    .ph-consent__title {
+        font-size: 1rem;
+    }
+
+    .ph-consent__text {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin-bottom: 0.6rem;
+    }
+
+    .ph-consent__buttons {
+        gap: 0.45rem;
+    }
+
+    .ph-consent__btn {
+        min-width: 0;
+        padding: 0.55rem 0.4rem;
+        font-size: 0.92rem;
+    }
+
+    .ph-consent__buttons--two .ph-consent__btn {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .ph-consent__option-text {
+        font-size: 0.85rem;
+    }
+
+    body.ph-consent-open .sticky-cta {
+        bottom: calc(var(--ph-consent-height, 0px) + 0.6rem);
+    }
+}
